@@ -112,7 +112,7 @@ function lineChart(sel, rows, key, { fmt, bands = [] }) {
   const dot = svg.append("circle").attr("r", 4.5).attr("fill", "var(--climate)")
     .attr("stroke", "var(--surface)").attr("stroke-width", 2);
 
-  // hover crosshair + tooltip
+
   const hover = svg.append("line").attr("stroke", "var(--muted)").attr("y1", m.t).attr("y2", H - m.b).attr("opacity", 0);
   svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b)
     .attr("fill", "transparent")
@@ -169,7 +169,7 @@ function setupControls() {
 const valueOf = (d, sev) => (sev === "all" ? d.total : d[sev]);
 const sevLabel = { all: "bleaching events", severe: "severe events", moderate: "moderate events" };
 
-// ---------- map ----------
+//------------ map----------
 function mapChart(land, byRegion) {
   const W = 620, H = 330;
   const proj = d3.geoNaturalEarth1().fitExtent([[6, 6], [W - 6, H - 6]], { type: "Sphere" });
@@ -194,7 +194,10 @@ function mapChart(land, byRegion) {
       showTip(ev, `<b>${r}, ${state.year}</b><br>Severe: ${d.severe} · Moderate: ${d.moderate}<br><span style="opacity:.7">Click to filter</span>`);
     })
     .on("pointerleave", hideTip);
-  g.append("circle").attr("r", 48).attr("fill", "transparent"); // generous hover target
+  g.append("circle").attr("r", 48).attr("fill", "transparent"); 
+
+
+
   // dashed ring shown when a region had zero events, so it doesn't vanish from the map
   const ring = g.append("circle").attr("fill", "none").attr("stroke", "var(--muted)")
     .attr("stroke-width", 1.5).attr("stroke-dasharray", "2 3");
@@ -214,7 +217,7 @@ function mapChart(land, byRegion) {
   });
 }
 
-// ---------- stacked bars ----------
+// -------------stacked bars ---------------
 function barChart(byRegion) {
   const W = 480, H = 330, m = { t: 12, r: 10, b: 26, l: 34 };
   const svg = d3.select("#chart-bars").append("svg").attr("viewBox", `0 0 ${W} ${H}`)
@@ -247,7 +250,10 @@ function barChart(byRegion) {
       .attr("rx", 1.5)
       .attr("opacity", (d) => (d.data.year === s.year ? 1 : 0.72));
 
-    // full-height hit targets for hover + click
+
+
+
+
     barsG.selectAll("rect.hit").data(rows, (d) => d.year).join("rect").attr("class", "hit")
       .attr("x", (d) => x(d.year) - 1).attr("width", x.bandwidth() + 2).attr("y", m.t).attr("height", H - m.t - m.b)
       .attr("fill", "transparent").style("cursor", "pointer")
@@ -258,7 +264,7 @@ function barChart(byRegion) {
   });
 }
 
-// ---------- dumbbell: severe events per year, 1980s vs 2010-16 ----------
+// --------------severe events per year, 1980s vs 2010-16 ----------
 function dumbbellChart(byRegion) {
   const W = 480, H = 220, m = { t: 26, r: 40, b: 26, l: 150 };
   const rate = (r, a, z) => d3.mean(byRegion.get(r).filter((d) => d.year >= a && d.year <= z), (d) => d.severe);

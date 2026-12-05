@@ -1,5 +1,4 @@
 """Step 2 - PREPROCESS: clean, validate and merge the raw files.
-
 Run from the project root:  python pipeline/02_preprocess.py
 Outputs:
   data/processed/bleaching_by_region.csv   tidy: region, year, moderate, severe, total
@@ -14,7 +13,7 @@ RAW, OUT = ROOT / "data" / "raw", ROOT / "data" / "processed"
 OUT.mkdir(parents=True, exist_ok=True)
 log = []
 
-# ---------- coral bleaching events (Hughes et al. 2018) ----------
+# ----------coral bleaching events (Hughes et al. 2018)----------
 b = pd.read_csv(RAW / "owid_coral_bleaching_events.csv")
 b = b.rename(columns={"Entity": "region", "Year": "year",
                       "Moderate (<30%)": "moderate", "Severe (>30%)": "severe"})
@@ -25,7 +24,7 @@ b["total"] = b["moderate"] + b["severe"]
 log.append(f"Bleaching: {len(b)} rows, {b.region.nunique()} entities, "
            f"{b.year.min()}-{b.year.max()}, missing values: {int(b.isna().sum().sum())}")
 
-# Validation: do the four regions add up to the 'World' row?
+#Validation: do the four regions add up to the 'World' row?
 regions = b[b.region != "World"].groupby("year")[["moderate", "severe"]].sum()
 world = b[b.region == "World"].set_index("year")[["moderate", "severe"]]
 diff = (regions - world)
@@ -37,13 +36,17 @@ for yr, row in bad.iterrows():
     log.append(f"   {yr}: moderate diff {int(row.moderate):+d}, severe diff {int(row.severe):+d}")
 b.to_csv(OUT / "bleaching_by_region.csv", index=False)
 
-# ---------- CO2 (NOAA Mauna Loa) ----------
+#----------CO2 (NOAA Mauna Loa)----------
 co2 = pd.read_csv(RAW / "co2_annmean_mlo.csv", comment="#")
 co2.columns = [c.strip().lower() for c in co2.columns]
 co2 = co2.rename(columns={"mean": "co2_ppm"})[["year", "co2_ppm"]]
 log.append(f"CO2: {len(co2)} annual means, {co2.year.min()}-{co2.year.max()}")
 
-# ---------- Sea-surface temperature anomaly (HadSST, World) ----------
+
+
+
+
+#-----------Sea surface temperature anomaly (HadSST, World)----------
 sst = pd.read_csv(RAW / "owid_sst_anomaly.csv")
 sst = sst[sst["Entity"] == "World"].rename(columns={"Year": "year", "Average": "sst_anomaly_c"})
 sst = sst[["year", "sst_anomaly_c"]]
@@ -53,7 +56,10 @@ log.append(f"SST anomaly: {len(sst)} years, {sst.year.min()}-{sst.year.max()} "
            "(incomplete year).")
 sst = sst[sst.year <= LAST_COMPLETE_YEAR]
 
-# ---------- Seawater pH (Hawaii Ocean Time-series, irregular ~monthly cruises) ----------
+
+
+
+#-----------Seawater pH (Hawaii Ocean Time-series, irregular ~monthly cruises)----------
 ph = pd.read_csv(RAW / "owid_seawater_ph.csv")
 ph["year"] = pd.to_datetime(ph["Day"]).dt.year
 counts = ph.groupby("year")["Monthly average"].count()
@@ -64,7 +70,7 @@ ph_y = ph_y[~ph_y.year.isin(thin)]
 log.append(f"pH: {len(ph)} cruise measurements -> calendar-year means. Dropped years with "
            f"< {MIN_SAMPLES} samples (seasonal bias): {thin}")
 
-# ---------- merge ----------
+#----------merge----------
 climate = co2.merge(sst, on="year", how="outer").merge(ph_y, on="year", how="outer")
 climate = climate[climate.year >= 1959].sort_values("year")
 climate.to_csv(OUT / "climate_by_year.csv", index=False)

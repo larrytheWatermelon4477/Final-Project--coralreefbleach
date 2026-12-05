@@ -1,6 +1,4 @@
-/* Layout: one reading column (~72ch) for story text, wider grids for linked charts.
-   Palette: cool reef-water neutrals, deep ocean ink, one blue for climate drivers,
-   a coral-orange ramp (light = moderate, dark = severe) for bleaching. */
+
 :root {
   --bg: #f2f6f6;
   --surface: #fcfdfd;

@@ -15,7 +15,7 @@
   <div class="wrap">
     <p class="eyebrow">CIS4930 Final Project · Sanai Andrews</p>
     <h1>Bleached</h1>
-    <p class="lede">As atmospheric CO₂ has risen, how have the <strong>frequency</strong> and <strong>severity</strong> of coral bleaching changed, which reef regions were hit hardest, and what else is changing in the water?</p>
+    <p class="lede">As atmospheric CO2 has risen, how have the <strong>frequency</strong> and <strong>severity</strong> of coral bleaching changed, which reef regions were hit hardest, and what else is changing in the water?</p>
     <div class="kpis" id="kpis"></div>
   </div>
 </header>
@@ -75,16 +75,6 @@
     <p>The Global Coral Reef Monitoring Network's 2025 report links the biggest drops in coral cover to 1998, 2010, 2016 and 2023–24, and warns that with a global event every 5–6 years, reefs are expected to keep declining.</p>
   </section>
 
-  <section class="wrap prose method" id="method">
-    <h2>How this was made</h2>
-    <ol class="pipeline">
-      <li><b>Collect.</b> Hughes et al. (2018) bleaching records via Our World in Data; NOAA Mauna Loa CO₂; Met Office HadSST 4.2; Hawaii Ocean Time-series pH.</li>
-      <li><b>Preprocess.</b> Renamed and typed columns, checked that the four regions add up to the World total (8 of 37 years differ by one event, so World is used for global totals), averaged pH cruises into calendar years and dropped years with fewer than 6 samples, dropped the incomplete 2026 temperature year.</li>
-      <li><b>Analyze.</b> Per-decade rates, severe share, Pearson and Spearman correlations, a linear fit of severe events on temperature, and a year-over-year (detrended) check.</li>
-      <li><b>Visualize.</b> D3.js: linked line charts, a map, stacked bars, a dumbbell chart and a scatter plot, all driven by one year slider.</li>
-    </ol>
-    <p class="sources">Sources: <a href="https://ourworldindata.org/grapher/coral-bleaching-events">Hughes et al. 2018 via OWID</a> · <a href="https://gml.noaa.gov/ccgg/trends/">NOAA GML CO₂</a> · <a href="https://ourworldindata.org/grapher/sea-surface-temperature-anomaly">HadSST via OWID</a> · <a href="https://ourworldindata.org/grapher/seawater-ph">HOT pH via OWID</a> · <a href="https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php">NOAA Coral Reef Watch</a> · <a href="https://gcrmn.net/2025-report/">GCRMN 2025</a> · <a href="https://oceanservice.noaa.gov/facts/coral_bleach.html">NOAA Ocean Service</a> · <a href="https://www.marineconservation.org.au/coral-bleaching/">AMCS</a></p>
-  </section>
 </main>
 
 <div id="tip" class="tip" role="status" hidden></div>
