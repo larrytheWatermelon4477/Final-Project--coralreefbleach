@@ -1,4 +1,4 @@
-# Bleached: coral bleaching vs. rising CO₂
+# Bleached: coral bleaching vs. rising CO2
 
 CIS4930 Final Project, Sanai Andrews. Option A: Web Application (D3.js).
 
@@ -33,14 +33,14 @@ python pipeline/03_analysis.py    # stats + coral_data.json for the web app
 | Collect | `pipeline/01_collect.py` | Downloads the four raw datasets below. |
 | Preprocess | `pipeline/02_preprocess.py` | Renames/types columns; checks the four regions sum to the World row (8 of 37 years differ by 1 event, so World is used for global totals); averages pH cruises into calendar years and drops years with < 6 samples; drops the incomplete 2026 temperature year. Writes `cleaning_log.txt`. |
 | Analyze | `pipeline/03_analysis.py` | Per-decade rates, severe share, mass-bleaching years, regional change, Pearson/Spearman correlations, linear fit of severe events on SST, year-over-year (detrended) correlation, pH/CO₂ change. Writes `analysis_results.json` and `coral_data.json`. |
-| Visualize | `index.html`, `js/app.js`, `css/style.css` | Linked D3 views: line charts (CO₂, SST, pH), map, stacked bars, dumbbell, scatter; year slider, region filter, severity toggle, tooltips. |
+| Visualize | `index.html`, `js/app.js`, `css/style.css` | Linked D3 views: line charts (CO2, SST, pH), map, stacked bars, dumbbell, scatter; year slider, region filter, severity toggle, tooltips. |
 
 ## Data sources
 
 | Dataset | Provider | License |
 |---|---|---|
 | Coral bleaching events at 100 locations, 1980–2016 | Hughes et al. (2018), *Science* 359:80–83, via [Our World in Data](https://ourworldindata.org/grapher/coral-bleaching-events) | CC BY 4.0 (OWID) |
-| Mauna Loa annual mean CO₂ | [NOAA Global Monitoring Laboratory](https://gml.noaa.gov/ccgg/trends/) | Public domain (US Gov) |
+| Mauna Loa annual mean CO2 | [NOAA Global Monitoring Laboratory](https://gml.noaa.gov/ccgg/trends/) | Public domain (US Gov) |
 | Sea-surface temperature anomaly (vs 1861–1890) | Met Office Hadley Centre HadSST 4.2, via [Our World in Data](https://ourworldindata.org/grapher/sea-surface-temperature-anomaly) | Open Government Licence / CC BY 4.0 |
 | Seawater pH, Station ALOHA | Hawaii Ocean Time-series (SOEST), via [Our World in Data](https://ourworldindata.org/grapher/seawater-ph) | CC BY 4.0 (OWID) |
 | Context figures (4th global event, 84.4% reef area) | [NOAA Coral Reef Watch](https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php), [GCRMN 2025](https://gcrmn.net/2025-report/) | cited, not redistributed |
